@@ -1,0 +1,9 @@
+services:
+  auth:
+    build: ./auth
+    container_name: grpc-auth
+    ports:
+      - "9001:9001"            # gRPC porti tashqariga ochiladi
+    volumes:
+      - ./auth:/app            # kod konteynerga ulanadi (host'da tahrirlaysiz)
+      - ./protos:/protos:ro    # umumiy kontraktlar (faqat o'qish)
